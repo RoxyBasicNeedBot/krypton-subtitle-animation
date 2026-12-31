@@ -1,0 +1,398 @@
+{
+  "id": "krypton-subtitle-animation",
+  "name": "Subtitle Animation",
+  "version": "1.0.0",
+  "description": "Karaoke and lyrics-style animated subtitle presets, ASS timing templates, and live stage-glow AGSL shaders crafted for Krypton Player.",
+  "author": "Krypton Community",
+  "category": "Subtitles",
+  "flairs": [
+    "Karaoke",
+    "Lyrics Sync",
+    "AGSL",
+    "ASS Templates"
+  ],
+  "icon": "images/icon.png",
+  "banner": "images/banner.png",
+  "resources": [
+    "subtitles",
+    "lyrics",
+    "karaoke"
+  ],
+  "colors": {
+    "accent": "#F5C518",
+    "primary": "#F5C518",
+    "background": "#07080A",
+    "surface": "#12141C",
+    "card": "#161923",
+    "ink": "#FFFFFF",
+    "muted": "#9EA4B8",
+    "line": "#272B38",
+    "pureBlack": true
+  },
+  "look": {
+    "accentColor": "$accent|#F5C518",
+    "pureBlack": "true",
+    "blur": "true",
+    "elementBlur": "true",
+    "enableProgressiveBlur": "$progressiveBlur|true"
+  },
+  "theme": {
+    "accent": "$accent|#F5C518",
+    "colors": {
+      "accent": "$accent|#F5C518",
+      "primary": "$accent|#F5C518",
+      "background": "#07080A",
+      "surface": "#12141C",
+      "card": "#161923",
+      "ink": "#FFFFFF",
+      "text": "#FFFFFF",
+      "muted": "#9EA4B8",
+      "line": "#272B38",
+      "border": "#272B38"
+    },
+    "settings": {
+      "card": "rounded",
+      "corner": "$cardCorner|20"
+    }
+  },
+  "glass": {
+    "shader": "shaders/subtitle_glass.agsl",
+    "blur": 12,
+    "blurRange": [24, 6],
+    "blurBy": "$glowIntensity",
+    "buttons": true,
+    "popups": true,
+    "tabs": true,
+    "fallback": {
+      "tint": "#B80F1118",
+      "rim": "#42F5C518",
+      "sheen": 0.16
+    }
+  },
+  "settings": [
+    {
+      "key": "animPreset",
+      "label": "Animation Style",
+      "description": "Choose how each active lyric or subtitle line animates during playback.",
+      "type": "select",
+      "default": "karaoke_wipe",
+      "options": [
+        {
+          "value": "karaoke_wipe",
+          "label": "Karaoke Sweep",
+          "description": "Smooth left-to-right color wipe synchronized with each word.",
+          "glass": { "sheen": "0.18" }
+        },
+        {
+          "value": "word_pop",
+          "label": "Word Pop",
+          "description": "Active word softly scales up and illuminates like live lyrics.",
+          "glass": { "sheen": "0.22" }
+        },
+        {
+          "value": "fade_line",
+          "label": "Smooth Fade",
+          "description": "Elegant vertical lift and cross-fade between subtitle lines.",
+          "glass": { "sheen": "0.12" }
+        },
+        {
+          "value": "neon_glow",
+          "label": "Stage Glow",
+          "description": "Karaoke sweep paired with soft outer luminance on active words.",
+          "glass": { "sheen": "0.28" }
+        },
+        {
+          "value": "typewriter",
+          "label": "Live Typewriter",
+          "description": "Reveals characters sequentially with crisp timing cues.",
+          "glass": { "sheen": "0.14" }
+        },
+        {
+          "value": "cinema_clean",
+          "label": "Classic Cinema",
+          "description": "Minimal crisp subtitle motion with zero distraction.",
+          "glass": { "sheen": "0.08" }
+        }
+      ]
+    },
+    {
+      "key": "accent",
+      "label": "Active Word Highlight",
+      "description": "Color used for the currently sung or spoken karaoke highlight.",
+      "type": "select",
+      "default": "#F5C518",
+      "options": [
+        { "value": "#F5C518", "label": "Cinema Gold", "look": { "accentColor": "#F5C518" } },
+        { "value": "#38BDF8", "label": "Electric Cyan", "look": { "accentColor": "#38BDF8" } },
+        { "value": "#FF4D6D", "label": "Neon Rose", "look": { "accentColor": "#FF4D6D" } },
+        { "value": "#30D158", "label": "Stage Green", "look": { "accentColor": "#30D158" } },
+        { "value": "#A78BFA", "label": "Aurora Violet", "look": { "accentColor": "#A78BFA" } },
+        { "value": "#FFFFFF", "label": "Pure White", "look": { "accentColor": "#FFFFFF" } }
+      ]
+    },
+    {
+      "key": "sweepDirection",
+      "label": "Sweep Direction",
+      "description": "Direction of the karaoke highlight fill across the active line.",
+      "type": "select",
+      "when": "animPreset=karaoke_wipe",
+      "default": "left_to_right",
+      "options": [
+        { "value": "left_to_right", "label": "Left to Right" },
+        { "value": "center_out", "label": "Center Out" }
+      ]
+    },
+    {
+      "key": "wordBounce",
+      "label": "Active Word Bounce",
+      "description": "Adds a subtle spring pop when the highlight hits a new word.",
+      "type": "toggle",
+      "when": "animPreset=word_pop",
+      "default": "true"
+    },
+    {
+      "key": "glowIntensity",
+      "label": "Stage Glow Intensity",
+      "description": "Controls ambient glow around active words and backdrop shaders.",
+      "type": "slider",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.05,
+      "default": "0.65"
+    },
+    {
+      "key": "transitionSpeedMs",
+      "label": "Transition Speed (ms)",
+      "description": "Duration of fade, lift, and highlight transitions.",
+      "type": "slider",
+      "min": 80,
+      "max": 600,
+      "step": 20,
+      "default": "220"
+    },
+    {
+      "key": "fontFamily",
+      "label": "Subtitle Font Style",
+      "description": "Typography personality for lyrics and dialogue subtitles.",
+      "type": "select",
+      "default": "sans_bold",
+      "options": [
+        { "value": "sans_bold", "label": "Modern Bold Sans" },
+        { "value": "display_clean", "label": "Cinema Display" },
+        { "value": "mono_lyrics", "label": "Monospace Sync" },
+        { "value": "serif_classic", "label": "Editorial Serif" }
+      ]
+    },
+    {
+      "key": "fontScale",
+      "label": "Text Scale",
+      "description": "Relative size multiplier for animated subtitle lines.",
+      "type": "slider",
+      "min": 0.7,
+      "max": 1.6,
+      "step": 0.05,
+      "default": "1.05"
+    },
+    {
+      "key": "textAlign",
+      "label": "Text Alignment",
+      "description": "Align lyrics center like music karaoke or left for dialogue.",
+      "type": "select",
+      "default": "center",
+      "options": [
+        { "value": "center", "label": "Center (Karaoke)" },
+        { "value": "left", "label": "Left (Story)" }
+      ]
+    },
+    {
+      "key": "linePosition",
+      "label": "Screen Position",
+      "description": "Vertical anchor inside the video frame.",
+      "type": "select",
+      "default": "bottom",
+      "options": [
+        { "value": "bottom", "label": "Bottom" },
+        { "value": "lower_third", "label": "Lower Third" },
+        { "value": "center_karaoke", "label": "Center Stage" }
+      ]
+    },
+    {
+      "key": "showUpcomingLine",
+      "label": "Preview Next Line",
+      "description": "Shows the upcoming line dimmed underneath the active lyric.",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "showPreviousLine",
+      "label": "Keep Previous Line",
+      "description": "Softly retains the line just sung above the active lyric.",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "dimUpcomingAlpha",
+      "label": "Inactive Line Opacity",
+      "description": "Opacity for dimmed upcoming and previous lines.",
+      "type": "slider",
+      "min": 0.15,
+      "max": 0.85,
+      "step": 0.05,
+      "default": "0.42",
+      "when": "showUpcomingLine"
+    },
+    {
+      "key": "bilingualSplit",
+      "label": "Bilingual Dual Lines",
+      "description": "Stacks translated captions cleanly under romanized or original text.",
+      "type": "toggle",
+      "default": "false"
+    },
+    {
+      "key": "backdropStyle",
+      "label": "Backdrop Shader",
+      "description": "Choose the ambient animated stage shader used for previews.",
+      "type": "select",
+      "default": "mesh_backdrop",
+      "options": [
+        { "value": "mesh_backdrop", "label": "Aurora Mesh" },
+        { "value": "karaoke_backdrop", "label": "Karaoke Stage Pulse" },
+        { "value": "none", "label": "Pure Black" }
+      ]
+    },
+    {
+      "key": "pillBackground",
+      "label": "Frosted Lyric Pill",
+      "description": "Renders a subtle obsidian glass pill behind active captions.",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "progressiveBlur",
+      "label": "Progressive Blur",
+      "description": "Softens top and bottom lyric edges smoothly.",
+      "type": "toggle",
+      "default": "true",
+      "look": { "enableProgressiveBlur": "true" }
+    },
+    {
+      "key": "outlineWidth",
+      "label": "Outline Thickness",
+      "description": "Crisp border width for readability over bright scenes.",
+      "type": "slider",
+      "min": 0.0,
+      "max": 6.0,
+      "step": 0.5,
+      "default": "2.0"
+    },
+    {
+      "key": "shadowDepth",
+      "label": "Drop Shadow Depth",
+      "description": "Soft cinema shadow beneath text glyphs.",
+      "type": "slider",
+      "min": 0.0,
+      "max": 1.0,
+      "step": 0.1,
+      "default": "0.6"
+    },
+    {
+      "key": "cardCorner",
+      "label": "Pill Corner Radius",
+      "description": "Roundness of frosted subtitle cards and pills.",
+      "type": "slider",
+      "min": 8,
+      "max": 28,
+      "step": 2,
+      "default": "20"
+    },
+    {
+      "key": "leadInMs",
+      "label": "Lead-in Offset (ms)",
+      "description": "Starts highlighting slightly early for crisp sing-along sync.",
+      "type": "slider",
+      "min": 0,
+      "max": 400,
+      "step": 25,
+      "default": "100"
+    },
+    {
+      "key": "respectAssOverride",
+      "label": "Honor Embedded ASS Tags",
+      "description": "Preserves fansub karaoke tags such as \\kf, \\k, and \\fad.",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "autoConvertSrt",
+      "label": "Smart SRT Word Sweep",
+      "description": "Estimates even word-by-word karaoke sweeps for plain SRT/VTT files.",
+      "type": "toggle",
+      "default": "true"
+    },
+    {
+      "key": "customAssHeader",
+      "label": "Custom ASS Override Tag",
+      "description": "Optional raw override prefix (example: \\blur2\\bord2).",
+      "type": "text",
+      "default": ""
+    }
+  ],
+  "pages": [
+    {
+      "id": "subtitle_animation_settings",
+      "title": "Subtitle Animation",
+      "inSettings": true,
+      "header": false,
+      "blocks": [
+        {
+          "type": "settings",
+          "title": "Karaoke Animation",
+          "keys": [
+            "animPreset",
+            "accent",
+            { "key": "sweepDirection", "when": "animPreset=karaoke_wipe" },
+            { "key": "wordBounce", "when": "animPreset=word_pop" },
+            "glowIntensity",
+            "transitionSpeedMs"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Typography & Layout",
+          "keys": [
+            "fontFamily",
+            "fontScale",
+            "textAlign",
+            "linePosition",
+            "showUpcomingLine",
+            "showPreviousLine",
+            { "key": "dimUpcomingAlpha", "when": "showUpcomingLine" },
+            "bilingualSplit"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Stage Backdrop & Outline",
+          "keys": [
+            "backdropStyle",
+            "pillBackground",
+            "progressiveBlur",
+            "outlineWidth",
+            "shadowDepth",
+            "cardCorner"
+          ]
+        },
+        {
+          "type": "settings",
+          "title": "Timing & ASS Rules",
+          "keys": [
+            "leadInMs",
+            "respectAssOverride",
+            "autoConvertSrt",
+            "customAssHeader"
+          ]
+        }
+      ]
+    }
+  ]
+}

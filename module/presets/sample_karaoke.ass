@@ -1,0 +1,19 @@
+[Script Info]
+; Krypton Player — Subtitle Animation Sample Karaoke Track
+Title: Krypton Karaoke Demo
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: KaraokeGold,Sans-Serif,68,&H0018C5F5,&H66FFFFFF,&H000A0807,&H80000000,-1,0,0,0,100,100,0,0,1,2.6,1.4,2,64,64,72,1
+Style: UpcomingDim,Sans-Serif,48,&H88FFFFFF,&H88FFFFFF,&H000A0807,&H80000000,0,0,0,0,100,100,0,0,1,1.6,0.8,2,64,64,24,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:04.20,KaraokeGold,,0,0,0,,{\fad(160,160)}{\kf45}Feel {\kf40}the {\kf65}cinema {\kf55}glow {\kf50}sweep {\kf55}right {\kf50}across {\kf60}every {\kf70}word
+Dialogue: 0,0:00:00.00,0:00:04.20,UpcomingDim,,0,0,0,,{\fad(160,160)}Next line stays softly dimmed underneath
+Dialogue: 0,0:00:04.20,0:00:08.50,KaraokeGold,,0,0,0,,{\fad(160,160)}{\kf50}Karaoke {\kf45}timing {\kf45}synced {\kf60}inside {\kf65}Krypton {\kf75}Player

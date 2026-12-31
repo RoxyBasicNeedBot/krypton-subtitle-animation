@@ -1,0 +1,44 @@
+// Krypton Subtitle Animation — Karaoke Stage Pulse Backdrop (AGSL, no texture inputs)
+// Evokes a live lyric sweep wave with bass-reactive spotlights.
+uniform float2 size;
+uniform float time;
+uniform float playing;
+uniform float level;
+uniform float bass;
+layout(color) uniform half4 cover;
+layout(color) uniform half4 accent;
+
+half4 main(float2 p) {
+    float2 res = max(size, float2(1.0, 1.0));
+    float2 uv = p / res;
+    float t = time * mix(0.25, 0.85, clamp(playing, 0.0, 1.0));
+    float energy = clamp(level * 0.7 + bass * 0.6, 0.0, 1.0);
+
+    half3 bg = half3(0.02, 0.024, 0.036);
+    half3 lit = mix(half3(0.96, 0.77, 0.09), accent.rgb, 0.60);
+    half3 ambient = mix(half3(0.16, 0.22, 0.42), cover.rgb, 0.35);
+
+    // Horizontal karaoke progress sweep beam
+    float beamX = fract(t * 0.16);
+    float beamD = (uv.x - beamX) * 5.2;
+    float bandD = (uv.y - 0.54) * 5.5;
+    float beam = exp(-(beamD * beamD));
+    float band = exp(-(bandD * bandD));
+
+    // Dual harmonic lyric wave lines
+    float wave1 = 0.50 + 0.065 * sin(uv.x * 8.0 - t * 2.1) * (0.65 + 0.55 * energy);
+    float wave2 = 0.56 + 0.055 * cos(uv.x * 6.5 + t * 1.6) * (0.60 + 0.50 * energy);
+    float line1 = exp(-abs(uv.y - wave1) * 56.0);
+    float line2 = exp(-abs(uv.y - wave2) * 64.0);
+
+    // Soft top stage spotlight
+    float spot = exp(-dot(uv - float2(0.5, 0.08), uv - float2(0.5, 0.08)) * 3.8);
+
+    half3 col = bg;
+    col += ambient * half(spot * 0.52);
+    col += lit * half(beam * band * (0.30 + 0.28 * energy));
+    col += lit * half(line1 * 0.45);
+    col += half3(0.28, 0.72, 0.98) * half(line2 * 0.32);
+
+    return half4(clamp(col, half3(0.0), half3(1.0)), 1.0);
+}

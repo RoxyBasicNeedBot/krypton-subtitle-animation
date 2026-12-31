@@ -1,0 +1,44 @@
+{
+  "schema": "krypton.subtitle.animation.v1",
+  "note": "Declarative karaoke and subtitle animation presets ready for playback renderer binding.",
+  "presets": [
+    {
+      "id": "karaoke_wipe",
+      "name": "Karaoke Sweep",
+      "assTag": "{\\kf{cs}}{\\1c&H18C5F5&}{\\2c&HCCCCCC&}{\\bord2}{\\shad1}",
+      "transitionMs": 220,
+      "sweep": "left_to_right"
+    },
+    {
+      "id": "word_pop",
+      "name": "Word Pop",
+      "assTag": "{\\k{cs}}{\\t(0,90,\\fscx114\\fscy114)}{\\t(90,220,\\fscx100\\fscy100)}",
+      "transitionMs": 180,
+      "bounceScale": 1.14
+    },
+    {
+      "id": "fade_line",
+      "name": "Smooth Fade",
+      "assTag": "{\\fad(180,180)}{\\bord1.5}{\\shad1}",
+      "transitionMs": 180
+    },
+    {
+      "id": "neon_glow",
+      "name": "Stage Glow",
+      "assTag": "{\\kf{cs}}{\\blur3}{\\1c&H18C5F5&}{\\3c&H18C5F5&}{\\bord2.5}",
+      "transitionMs": 240
+    },
+    {
+      "id": "typewriter",
+      "name": "Live Typewriter",
+      "assTag": "{\\k{cs}}{\\fad(40,120)}",
+      "transitionMs": 80
+    },
+    {
+      "id": "cinema_clean",
+      "name": "Classic Cinema",
+      "assTag": "{\\fad(100,100)}{\\bord1.8}{\\shad0.8}",
+      "transitionMs": 100
+    }
+  ]
+}

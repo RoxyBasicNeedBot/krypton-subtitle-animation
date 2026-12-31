@@ -1,0 +1,40 @@
+// Krypton Subtitle Animation — Frosted Lyric Pill Glass Shader (AGSL)
+// Designed for translucent dark subtitle pills with a crisp warm rim highlight.
+uniform shader content;
+uniform float2 size;
+uniform float margin;
+uniform float radius;
+uniform float density;
+uniform float quality;
+uniform float kind;
+layout(color) uniform half4 chrome;
+layout(color) uniform half4 accent;
+uniform float press;
+
+float sdRoundRect(float2 p, float2 halfSize, float r) {
+    float2 q = abs(p) - halfSize + r;
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+half4 main(float2 p) {
+    float2 halfSize = max((size - float2(margin * 2.0)) * 0.5, float2(1.0));
+    float2 center = size * 0.5;
+    float r = clamp(radius, 0.0, min(halfSize.x, halfSize.y));
+    float dist = sdRoundRect(p - center, halfSize, r);
+
+    // Edge refraction offset for frosted glass depth
+    float edge = 1.0 - smoothstep(-10.0 * max(density, 1.0), 0.0, dist);
+    float2 dir = normalize(p - center + float2(0.0001));
+    float bend = edge * 2.5 * max(density, 1.0) * (1.0 + 0.25 * clamp(press, 0.0, 1.0));
+    half4 sampled = content.eval(p - dir * bend);
+
+    // Dark obsidian glass tint with subtle warm accent rim
+    half3 tinted = mix(sampled.rgb, chrome.rgb, half(0.56));
+    float rim = exp(-abs(dist) / max(1.3 * max(density, 1.0), 1.0));
+    float topSheen = (1.0 - smoothstep(0.0, 0.55, p.y / max(size.y, 1.0))) * 0.14;
+    half3 rimCol = mix(half3(1.0, 1.0, 1.0), accent.rgb, half(0.45));
+    half3 col = tinted + rimCol * half(rim * 0.34) + half3(half(topSheen));
+
+    float alpha = 1.0 - smoothstep(-1.0, 1.0, dist);
+    return half4(clamp(col, half3(0.0), half3(1.0)), half(alpha));
+}
